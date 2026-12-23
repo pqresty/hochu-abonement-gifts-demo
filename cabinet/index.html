@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Тестовый кабинет · Хочу абонемент</title>
+<style>
+:root{--ink:#193f32;--green:#164939;--red:#a23929;--gray:#52635c;--paper:#f4f2eb;--line:#c8d2c8;--font:Ubuntu,Arial,sans-serif}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.48 var(--font);margin:0}
+main{width:min(1110px,100%);padding:0 28px 56px;margin:auto}
+header,nav,.line,.buttons,.amount,.filter,.invite{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+nav{font-size:14px;gap:20px}
+.brand{font-size:22px;letter-spacing:-.7px}.brand:before{content:"✳";font-size:26px;margin-right:8px;color:var(--red)}
+a,.text{color:var(--green);font-weight:500;text-underline-offset:4px}
+a:hover,.text:hover{color:var(--red)}
+a.btn,.smallbtn,button{background:var(--green);color:white;border:1px solid var(--green);font:500 16px/1.2 var(--font);text-decoration:none;padding:12px 19px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:11px}
+a.btn:hover,button:hover{background:#28604c;color:white}
+.outline,.smallbtn{color:var(--green);background:transparent;border-color:#94aba0}.smallbtn{padding:8px 12px;font-size:14px;min-height:38px;white-space:nowrap}.smallbtn:hover,.outline:hover{background:#e2eee6;color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+.text,.remove,.text:hover,.remove:hover{border:none;background:none;padding:0;min-height:38px}
+.text{color:var(--green);text-decoration:underline;font-size:inherit}.remove{color:var(--red);font-size:24px;width:40px}.remove:hover{background:#fff1e9;color:var(--red)}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.13;font-weight:600;letter-spacing:-.035em}
+h1{font-size:clamp(31px,3.8vw,48px)}
+h2{font-size:clamp(23px,2.4vw,31px)}
+h3{font-size:20px;margin-top:18px}
+p{margin-top:10px;max-width:760px;color:#42584e}
+small,.muted{display:block;color:var(--gray);font-size:14px;line-height:1.45}
+small+h1,small+.line{margin-top:7px}
+.notice{color:#80501f;font-size:14px;margin:12px 0}.notice:before{content:'●';color:#b06b2d;margin-right:9px}
+.intro{margin:30px 0 25px}
+section,.metrics{padding:26px;border-radius:20px;background:#fffefa;margin:0 0 18px}
+.narrow,.play{max-width:650px;margin:36px auto 0}
+.locations,.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.locations>section{min-width:0}.run{display:flex;gap:12px;justify-content:space-between;text-decoration:none;padding:20px 0;border-top:1px solid var(--line);margin-top:16px;font-weight:400;font-size:15px}
+.run+.run{margin-top:0}.run:last-child{padding-bottom:0}
+.run strong{font-size:21px;line-height:1.25;display:block;margin:7px 0 5px}
+.run b{font-size:22px}
+aside,.error,.balance{background:#efe5cc;padding:16px 20px;margin:18px 0;border-radius:12px}
+aside p{margin:5px 0 0}
+.metrics{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;background:#153e34;color:#cee4d9;font-size:14px}
+.metrics strong{font-weight:500;display:block;color:#fffbef;font-size:26px;line-height:1.35}
+label{display:block;min-width:0;color:#294939;font-weight:500;font-size:15px}
+label input,label select,textarea{margin-top:6px;display:block;width:100%}
+input,select,textarea{padding:11px;border:1px solid #acbfb2;background:white;min-width:0;font:400 16px var(--font);color:var(--ink);border-radius:9px;min-height:44px;max-width:100%}
+textarea{line-height:1.45;resize:vertical}
+:focus-visible{outline:3px solid #d7832d;outline-offset:3px}
+.stack{display:grid;gap:16px;margin-top:20px}.check{display:flex;align-items:center;gap:10px}.check input{width:21px;min-width:21px;min-height:21px;margin:0}
+h3+.two,label+label:not(.prize label,.two label,.stack label),p+.line{margin-top:14px}
+.stack label{margin:0}
+.prize{border-top:1px solid var(--line);margin-top:18px;padding:18px 0;display:grid;gap:12px;grid-template-columns:minmax(210px,3fr) 1fr 1fr 1fr 42px;align-items:end}
+.prize .info{grid-column:span 3}.prize output{grid-column:span 2;align-self:center;font-weight:500;font-size:18px}
+.balance{position:sticky;bottom:8px;margin-bottom:0;background:#dfefe4;color:var(--ink);font-weight:500}
+.error,.bad{background:#fce5dc;color:#972811}
+section>.line:last-child{margin-top:18px}
+.amount{align-items:flex-end;margin-top:14px}.amount label,.invite>div,.filter input{flex:1}
+.invite{margin:16px 0}.invite code,.proof,code{overflow-wrap:anywhere}
+.invite>div{min-width:185px}.invite small,.proof{margin-top:10px}.invite img{background:white}
+.filter{margin:20px 0 8px;gap:8px}.filter input{min-width:190px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:12px 0}
+.scroll{overflow:auto;max-height:600px}
+th,td{text-align:left;border-bottom:1px solid #d5dbd1;padding:13px 10px 13px 0;font-size:15px}
+th{font-weight:400;color:var(--gray);font-size:14px;position:sticky;top:0;background:#fffefa}
+td{overflow-wrap:anywhere}td small{font-size:13px}
+.numbers td:not(:first-child),.numbers th:not(:first-child){text-align:right;padding-left:8px}
+.cases td:first-child{min-width:132px}.cases td:not(:last-child){max-width:256px}
+details{margin:18px 0;border-block:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:500}
+.stage{text-align:center;background:#123e34;color:#fff9e9;position:relative;padding:36px 22px;isolation:isolate;overflow:hidden}
+.stage:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 5% 29%,#ffffff66 1px, transparent 2px) 0 0/97px 116px,radial-gradient(circle at 75% 4%,#eac49270 1px,transparent 2px) 0 0/145px 126px;mask-image:linear-gradient(to right,#000,transparent 32%,transparent 68%,#000)}
+.stage p{color:#e4efe8;margin:16px auto 0;max-width:450px}
+.stage small{color:#f6ce87;margin-bottom:16px}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);max-width:450px;gap:8px;margin:26px auto 14px}
+.box{padding:0;border:0;background:none;transition:transform .18s;line-height:0;border-radius:16px}
+.box:hover{background:none;transform:translateY(-5px) rotate(3deg)}svg{width:100%;height:auto}
+#picked{max-width:170px;margin:22px auto}
+.arrive h2,.big{color:#ffdc94}.arrive{animation:appear .6s ease-out}
+.video{margin-top:4vh;min-height:88vh;display:flex;flex-direction:column;justify-content:center}
+.big{font-size:clamp(33px,6vw,72px);font-weight:600;letter-spacing:-1px;margin:18px 0}
+.roster{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:28px auto 0;max-width:900px}
+.roster span{padding:6px 11px;background:#ffffff14;border-radius:6px;font-size:15px;font-variant-numeric:tabular-nums}
+.roster .chosen{color:#123e34;background:#fee1a0}
+@keyframes appear{from{transform:translateY(12px);opacity:0}}
+@media(max-width:850px){
+ main{padding:0 16px 40px;max-width:680px}header{padding:12px 0;gap:5px}nav{justify-content:space-between;width:100%;gap:8px}
+ section,.metrics{padding:18px 16px}section{border-radius:15px}
+ .locations{grid-template-columns:1fr;gap:0}
+ .intro,.narrow,.play{margin-top:20px}
+ .prize{grid-template-columns:1fr 1fr 1fr 36px;gap:10px}
+ .prize label:first-child{grid-column:1/4}.prize .remove{grid-row:1;grid-column:4}
+ .prize label:nth-child(4){grid-column:span 2}.prize .info,.prize output{grid-column:1/-1}
+ .scroll{max-height:none;overflow:visible}
+ .cases thead{display:none}.cases,.cases tr,.cases tbody{display:block}
+ .cases td,.cases td:not(:last-child){display:flex;max-width:100%;border:0;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 0}
+ .cases td[data-head]:before{content:attr(data-head);font-size:13px;min-width:63px;color:var(--gray)}
+ .cases tr{border-top:1px solid var(--line);padding:10px 0}
+ .cases td small{margin-left:auto}.filter button,.filter select{flex:auto}
+ .stage{padding:28px 14px}.gifts{gap:0;margin:18px auto}.stage p{font-size:15px}
+}
+@media(max-width:540px){
+ nav{font-size:13px}.two{grid-template-columns:1fr}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px}.metrics strong{font-size:22px}
+ .metrics div:last-child{grid-column:span 2}.numbers td,.numbers th{font-size:14px;padding-right:2px}
+ .prize label,.prize output{font-size:14px}.invite img{width:120px;height:120px}.invite>div{min-width:100%}
+ .buttons>*{flex:1}.buttons{width:100%}.line{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.proof{word-break:break-all;white-space:normal;display:block;font:13px/1.5 monospace;max-width:100%}
+section,form,.line>*,.buttons>*,.prize>*,.locations>*{min-width:0}
+:root{--font:Ubuntu,Arial,sans-serif}
+header{gap:12px}nav{gap:8px}nav select{font-size:15px}
+.demo{background:#e5e9df;color:#334e40;font-size:14px;padding:10px 16px;border-radius:10px;margin:16px 0 24px}
+.demo b{margin-right:8px}
+.metrics{margin-top:22px;gap:12px}
+h1{font-size:clamp(28px,3.8vw,42px)}
+h2{font-size:24px}
+main{max-width:1120px}
+.intro{margin:22px 0}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin:14px 0 20px}
+.tabs button{background:transparent;color:var(--ink);border:0;border-bottom:3px solid transparent;border-radius:0;min-height:44px;padding:6px 0}
+.tabs .active{border-color:var(--red);color:var(--red);font-weight:bold}
+.tabs button:hover{text-decoration:underline}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:18px}
+.links article{padding:16px;background:#edf2eb;border-radius:14px}
+.links article button{margin-top:14px}
+.person{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cases .smallbtn{white-space:normal}
+button.link{border:0;background:none;color:var(--red);padding:4px;text-decoration:underline;text-underline-offset:3px}
+.card{padding:20px 0;border-top:1px solid var(--line)}
+.card small{margin-top:6px}
+.later{margin-top:18px}
+.callout{color:#872a14}
+footer{display:flex;gap:15px;justify-content:space-between;align-items:center;margin-top:24px}
+footer small{max-width:660px}
+.hint{color:#4b5c53;font-size:14px}
+.flash{background:#def1dd;padding:12px;margin:12px 0;border-radius:8px}
+.titlebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.check input{min-height:18px}
+.prize .info{grid-column:span 3}
+.menu-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.draft{font-size:14px;display:inline-block;background:#f3ddae;color:#603f1d;padding:5px 12px;border-radius:20px}
+#add{margin:12px 0}
+#plan input{scroll-margin-bottom:96px}#totals{box-shadow:0 2px 6px #18443518}
+select{cursor:pointer}
+.brief{max-width:750px}
+.rolehint{font-weight:500;color:#963122}
+body{min-height:100vh}
+.box svg{pointer-events:none}
+@media(max-width:670px){#totals{position:static}.demo{margin:10px 0 14px;padding:10px 12px}.intro{margin:16px 0}.tabs{gap:16px;justify-content:space-between}.tabs button{font-size:14px}nav select{width:calc(50% - 5px);padding:9px 5px;font-size:14px}nav{gap:6px}.line,.titlebar{gap:10px}h2{font-size:22px}footer{display:block}.prize .info{grid-column:1/-1}.filter input{flex:1}.metrics{margin-top:14px}.metrics div:last-child{grid-column:span 2}.menu-actions{gap:8px}.menu-actions button{flex:auto;font-size:14px}.cases .smallbtn{min-height:44px}.numbers th{font-size:12px}.numbers td{font-size:13px}}
+@media(max-width:359px){.tabs{gap:6px}.tabs button{font-size:12px}nav select{font-size:13px}.metrics strong{font-size:19px}}
+.stage .draw{background:#ffdf9a;color:#173c31;border:0;padding:16px 22px;font-size:17px} .stage .draw:hover{background:#fff1cf}</style></head>
+<body><main id="root"></main>
+<template id="prize"><div class="prize"><label>Подарок<input name="name" maxlength="80" required></label>
+<label>Единицы<select name="unit"><option value="pct">%</option><option value="qty">Шт.</option></select></label>
+<label>Доля или шт.<input name="value" inputmode="decimal" required></label>
+<label>Кэшбэк, %<input name="cashback" inputmode="decimal" required></label>
+<button type="button" class="remove" aria-label="Удалить подарок">×</button>
+<label class="info">Как получить<input name="info" maxlength="160" required></label><output></output></div></template>
+<script>
+'use strict';
+const wraps=[['#b23433','#ffd9ae','#8f2427'],['#e3ac56','#982936','#ffd799'],['#a0c9bb','#fff0c8','#548d7c'],['#c2bbd8','#663248','#f1e8fa'],['#f5d2b2','#bb4230','#d2996a'],['#246556','#ffcf69','#80ac98']];
+function box(i){
+ const [paper,bow,ink]=wraps[i],motif=['<path d="M0 0L18 18M-9 9L9 27M9 -9L27 9" stroke-width="4"/>','<path d="M9 2V16M2 9H16M4 4L14 14M4 14L14 4"/>','<circle cx="9" cy="9" r="3" />','<path d="M0 0H18M0 6H18M0 0V18M6 0V18" stroke-width="2"/>','<path d="M0 17L9 5 18 17" stroke-width="3" fill="none"/>','<path d="M9 1Q9 9 17 9Q9 9 9 17Q9 9 1 9Q9 9 9 1"/>'][i];
+ return `<svg aria-hidden="true" viewBox="0 0 140 140"><defs><pattern id="p${i}" width="18" height="18" patternUnits="userSpaceOnUse"><g stroke="${ink}" fill="${ink}">${motif}</g></pattern></defs><g transform="rotate(${[-5,3,-3,4,-4,5][i]} 70 70)"><rect x="14" y="21" width="112" height="112" rx="9" fill="#062c25"/><rect x="14" y="14" width="112" height="112" rx="8" fill="${paper}"/><rect x="14" y="14" width="112" height="112" rx="8" fill="url(#p${i})" opacity=".8"/><path d="M14 71H126M71 14V126" stroke="#0002" stroke-width="20"/><path d="M14 69H126M69 14V126" stroke="${bow}" stroke-width="16"/><g transform="rotate(-16 70 70)" fill="${bow}"><path d="M70 69L48 108L47 94L34 97Z M70 69L91 109L94 95L105 97Z"/><path d="M70 70C17 93 30 20 70 70C114 20 119 95 70 70" fill="${paper}" stroke="${bow}" stroke-width="9"/><circle cx="70" cy="70" r="10" stroke="#0002"/></g></g></svg>`
+}
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const root=$('#root'),names=['Карбышева','Сколково'],prefix=['К','С'],key='ha.cabinet.2';
+const fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[c]));
+const rand=n=>{const a=new Uint32Array(1);do{crypto.getRandomValues(a)}while(a[0]>=4294967296-4294967296%n);return a[0]%n};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const now=()=>new Date().toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const getPhone=x=>'+7 000 000-'+x.slice(0,2)+'-'+x.slice(2);
+function initial(k){
+ const list=['Групповое занятие','Продление на 7 дней','Гостевой визит','Персональная тренировка','Бонусный кэшбэк 20%'];
+ const cfg={size:50,title:'Новогодние подарки',grand:'Абонемент на 8 занятий',reserve:'Дополнительное занятие',rules:'Каждый оплаченный абонемент даёт отдельную попытку. Акция суммируется с бонусом 2 027 ₽.',items:list.map((name,i)=>({name,info:'Обратитесь к администратору студии.',unit:'pct',value:(k?[70,16,8,4,2]:[60,20,10,6,4])[i],rate:i===4?20:0}))};
+ let s={cfg,run:null};
+ start(s,k);
+ add(s.run,'4821',[1797300,1200000],k);
+ add(s.run,'7022',[1400000],k);
+ add(s.run,'0572',[1997300],k);
+ open(s.run,0,1);open(s.run,1,3);s.run.tickets[1].issued=now();open(s.run,2,4);
+ return s
+}
+const total=r=>r.fund.reduce((n,p)=>n+p.left,0);
+function start(s,k){
+ const c=clone(s.cfg);
+ s.run={...c,fund:c.items.map(p=>{const count=p.unit==='qty'?p.value:Math.round(p.value*c.size/100);return {...p,left:count,count}}),tickets:[],seq:0,winner:null,grandIssued:false,log:[]};
+}
+function add(r,person,amounts,k){
+ const receipt='Т-'+String(++r.seq).padStart(3,'0');
+ const first=r.tickets.length;
+ amounts.forEach((value,i)=>{
+  const id=prefix[k]+'-'+String(r.tickets.length+1).padStart(3,'0');
+  r.tickets.push({id,receipt,position:i+1,person,value,win:null,issued:null,created:now()});
+ });
+ r.log.unshift([now(),'Чек '+receipt+' · '+amounts.length+' абон.']);
+ return first
+}
+function open(r,i,b){
+ const t=r.tickets[i];if(!t||t.win||r.winner!==null)return;
+ let n=total(r),p={name:r.reserve,rate:0,info:'Резервный подарок. Обратитесь к администратору.'};
+ if(n){let a=(rand(n)+b)%n;for(const x of r.fund){if(a<x.left){p=x;p.left--;break}a-=x.left}}
+ t.win={name:p.name,info:p.info,bonus:p.rate?Math.floor((t.value*Math.round(p.rate*100)+500000)/1000000):null,b,at:now()};
+ r.log.unshift([now(),t.id+' · '+p.name])
+}
+let state;try{state=JSON.parse(sessionStorage.getItem(key))}catch{}
+if(!state)state={studios:[initial(0),initial(1)],k:0};
+let k=state.k,s,r,role='Управляющая',view='registry',flash='',chosen=0,batch=[],temp=false,filter='all';
+function save(){try{state.k=k;sessionStorage.setItem(key,JSON.stringify(state))}catch{temp=true}}
+function button(id,title,css='outline'){return '<button type="button" class="'+css+'" data-go="'+id+'">'+title+'</button>'}
+function go(next,message=''){view=next;flash=message;filter='all';render();window.scrollTo(0,0)}
+function render(){
+ s=state.studios[k];r=s.run;save();
+ const admin=role==='Администратор',guest=view==='client',film=view==='film';
+ if(film){root.innerHTML=screenPage();return}
+ root.innerHTML=`<header><b class="brand">Хочу абонемент</b>${guest?button('registry','Вернуться в кабинет','text'):`<nav><select aria-label="Студия" id="studio">${names.map((n,j)=>'<option value="'+j+'" '+(j===k?'selected':'')+'>'+n+'</option>').join('')}</select><select id="role" aria-label="Роль"><option>Управляющая</option><option ${admin?'selected':''}>Администратор</option></select></nav>`}</header>
+ <div class="demo"><b>Тестовый кабинет</b>Только вымышленные данные. ${temp?'Сброс при обновлении.':'Изменения видны только в этой вкладке.'}</div>
+ ${flash?'<div role="status" class="flash">'+esc(flash)+'</div>':''}
+ ${guest?clientPage():`<div class="intro"><small>${names[k]} · ${view==='fund'?'Черновик':r.winner!==null?'Репетиция завершена':'Репетиция'} · 25 декабря — 10 января</small><div class="titlebar"><h1>${esc(view==='fund'?s.cfg.title:r.title)}</h1>${r.winner===null&&view==='registry'?button('sale','Новая покупка',''):''}</div></div>
+ <div class="tabs">${[['registry','Участники'],...(admin?[]:[['fund','Настройка фонда'],['final','Финал']])].map(([id,t])=>button(id,t,id===view?'active':'')).join('')}</div>
+ ${({registry:registryPage,fund:fundPage,final:finalPage,sale:salePage,links:linksPage}[view])()}`}
+ <footer><small>Симулятор без регистрации. Нет связи с рабочей базой, FitBase и Telegram. Все номера тестовые. ${guest?'Переходы между ролями доступны в демо.':''}</small>${guest?'':button('reset','Сбросить демо студии','link')}</footer>`;
+ if($('#studio'))$('#studio').onchange=e=>{k=+e.target.value;go('registry')};
+ if($('#role'))$('#role').onchange=e=>{role=e.target.value;go('registry')};
+ if(view==='fund')bindFund();
+ if(view==='sale')bindSale();
+ if(view==='registry'){showRows();$('#status').onchange=showRows;$('#find').oninput=showRows}
+}
+const stat=(n,label)=>'<div><strong>'+n+'</strong>'+label+'</div>';
+function registryPage(){
+ const ts=r.tickets, won=ts.filter(t=>t.win),mgr=role==='Управляющая',n=total(r);
+ return `<div class="metrics">${stat(ts.length,'Абонементов')+stat(won.length,'Открыто')+stat(won.filter(t=>!t.issued).length,'К выдаче')+(mgr?stat(fmt(ts.reduce((a,t)=>a+t.value,0)/100)+' ₽','Оплачено')+stat(fmt(won.reduce((a,t)=>a+(t.win.bonus||0),0)),'Бонусов выиграно'):'')}</div>
+ <section><div class="line"><h2>Покупки и подарки</h2>${mgr?button('csv','Скачать CSV','smallbtn'):''}</div>
+ <p class="hint">Чтобы пройти путь клиента, нажмите «Открыть ссылку» в строке с неоткрытым подарком или добавьте покупку.</p>
+ <div class="filter"><input type="search" id="find" aria-label="Найти участника" placeholder="Номер участия или чек" maxlength="12"><select id="status" aria-label="Фильтр"><option value="all">Все статусы</option><option value="waiting">Не открыто</option><option value="pending">К выдаче</option><option value="done">Выдано</option></select></div>
+ <div class="scroll"><table class="cases"><thead><tr><th>Участие</th><th>Оплата</th><th>Подарок</th><th>Выдача</th><th>Клиент</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+ ${mgr?`<section><div class="line"><h2>Фонд репетиции</h2><strong>Осталось ${n} из ${r.size}</strong></div>
+ <table class="numbers"><thead><tr><th>Подарок</th><th>Было</th><th>Осталось</th><th>Шанс</th></tr></thead><tbody>${r.fund.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.count}</td><td>${p.left}</td><td>${fmt(n?100*p.left/n:0)}%</td></tr>`).join('')}</tbody></table>
+ <p>После окончания фонда каждый получит «${esc(r.reserve)}». Условия репетиции зафиксированы.</p>
+ ${r.winner===null?'<div class="line">'+button('ten','Смоделировать ещё 10 покупок')+'</div>':''}</section>
+ <details><summary>Журнал действий</summary>${r.log.map(a=>'<p>'+esc(a.join(' · '))+'</p>').join('')}</details>` :''}
+ ${r.winner!==null?grandInfo():''}`
+}
+function showRows(){
+ const term=$('#find').value.trim().toUpperCase(),f=$('#status').value;
+ $('#rows').innerHTML=r.tickets.map((t,i)=>{
+ const w=t.win;if(f!=='all'&&f!==(t.issued?'done':w?'pending':'waiting')||![t.id,t.receipt,t.person].some(x=>x.includes(term)))return '';
+ return `<tr><td data-head="Участие"><b>${t.id}</b><small class="person">${getPhone(t.person)}</small></td>
+ <td data-head="Оплата">${fmt(t.value/100)} ₽<small>${t.receipt} / ${t.position}</small></td>
+ <td data-head="Приз">${w?esc(w.name)+(w.bonus!==null?' · '+fmt(w.bonus)+' бонусов':'')+'<small>'+w.at+'</small>':r.winner===null?'Не открыто':'Срок истёк'}</td>
+ <td data-head="Выдача">${t.issued?'Выдано<small>'+t.issued+'</small>':w?button('give:'+i,'Выдать','smallbtn'):'—'}</td>
+ <td data-head="Клиент">${button('open:'+i,w?'Результат':'Открыть ссылку','text')}</td></tr>`
+ }).reverse().join('')||'<tr><td colspan="5">Нет совпадений</td></tr>'
+}
+function fundPage(){
+ let c=s.cfg;
+ return `<section><div class="line"><h2>Настройка фонда</h2><span class="draft">Черновик</span></div>
+ <p>Сохранение черновика не меняет текущую репетицию. Новую можно запустить ниже, когда фонд равен 100%.</p>
+ <form id="plan"><div class="two later"><label>Название акции<input name="title" maxlength="64" required value="${esc(c.title)}"></label><label>Всего подарков<input type="number" name="size" id="size" min="1" max="500" required value="${c.size}"></label></div>
+ <p class="hint">Задайте долю или количество каждого подарка. Кэшбэк — процент от оплаты после бонусов. Для остальных подарков укажите 0.</p>
+ <div id="items"></div><button id="add" type="button" class="outline">+ Добавить подарок</button><div class="balance" role="status" id="totals"></div>
+ <div class="two later"><label>Резерв после исчерпания фонда<input name="reserve" required maxlength="100" value="${esc(c.reserve)}"></label><label>Главный приз<input name="grand" required maxlength="100" value="${esc(c.grand)}"></label></div>
+ <label class="later">Условия для клиента<textarea name="rules" maxlength="800" rows="3" required>${esc(c.rules)}</textarea></label>
+ <div class="menu-actions later"><button>Сохранить черновик</button><button name="run" value="new" class="outline">Запустить репетицию</button></div></form></section>
+ <section><h2>Копирование фонда</h2><p>Заменит черновик второй студии. Сначала сохраните изменения этой студии.</p><div class="line">${button('copy','Скопировать в «'+names[1-k]+'»')}</div></section>`
+}
+function bindFund(){
+ const form=$('#plan'),num=x=>Number(x.value.trim().replace(',','.')),field=(tr,name)=>tr.querySelector('[name="'+name+'"]');
+ const oknum=(x,low,max)=>/^\d+([.,]\d{1,2})?$/.test(x.value.trim())&&num(x)>=low&&num(x)<=max;
+ function measure(){
+  let list=[],sum=0,ok=true;
+  const n=+$('#size').value;
+  for(let tr of all('.prize')){
+   const cell=name=>field(tr,name),pct=cell('unit').value==='pct',v=num(cell('value')),name=cell('name').value.trim(),raw=pct?v*n/100:v,count=Math.round(raw);
+   let msg='';
+   if(!oknum(cell('value'),.01,pct?100:n)||!count||Math.abs(raw-count)>0.000001)msg='Нужно целое число подарков';
+   else if(!oknum(cell('cashback'),0,100))msg='Укажите кэшбэк от 0 до 100%';
+   else if(!name||!cell('info').value.trim())msg='Заполните карточку';
+   else if(list.some(x=>x.name.toLowerCase()===name.toLowerCase()))msg='Повтор названия';
+   tr.querySelector('output').textContent=msg||(pct?fmt(count)+' шт.':fmt(100*v/n)+'%');
+   tr.querySelector('output').classList.toggle('bad',!!msg);
+   sum+=raw||0;if(msg)ok=false;
+   list.push({name,unit:cell('unit').value,value:v,rate:num(cell('cashback')),info:cell('info').value.trim()})
+  }
+  ok=ok&&Math.abs(n-sum)<.000001&&n>0&&n<=500;
+  $('#totals').textContent=(ok?'Фонд готов':'Проверьте фонд')+' · '+fmt(sum)+' из '+n+' шт. · '+fmt(n?sum*100/n:0)+'%';
+  $('#totals').classList.toggle('bad',!ok);return ok?list:null;
+ }
+ function row(p={name:'',info:'Обратитесь к администратору.',rate:0,unit:'pct',value:''}){
+  let tr=$('#prize').content.firstElementChild.cloneNode(true);
+  for(let n of ['name','info','unit','value'])field(tr,n).value=p[n];
+  field(tr,'cashback').value=p.rate;
+  field(tr,'unit').onchange=e=>{const f=field(tr,'value'),n=+$('#size').value;if(num(f)&&n)f.value=+(e.target.value==='qty'?num(f)*n/100:num(f)*100/n).toFixed(2);measure()};
+  tr.querySelector('.remove').onclick=()=>{tr.remove();measure()};
+  $('#items').append(tr);return tr;
+ }
+ s.cfg.items.forEach(row);measure();form.oninput=measure;
+ $('#add').onclick=()=>{field(row(),'name').focus();measure()};
+ form.onsubmit=e=>{
+  e.preventDefault();const items=measure();
+  if(!items){$('.prize output.bad')?.scrollIntoView({block:'center'});return}
+  let c={size:+$('#size').value,items};
+  for(let name of ['title','reserve','grand','rules']){c[name]=form.elements[name].value.trim();if(!c[name]){form.elements[name].focus();return}}
+  const launch=e.submitter?.name==='run';
+  if(launch&&!confirm('Заменить текущую репетицию этой студии новой? Старые тестовые результаты будут удалены.'))return;
+  s.cfg=c;
+  if(launch){start(s,k);go('registry','Фонд зафиксирован. Зарегистрируйте первую покупку.')}
+  else go('fund','Черновик сохранён в этой вкладке.')
+ }
+}
+function salePage(){
+ return `<section class="narrow"><h2>Новая покупка</h2><p>Каждый абонемент получает отдельную ссылку. Один чек может содержать несколько абонементов.</p><form class="stack" id="sale">
+ <label>Тестовый покупатель<select name="person">${['4821','0572','7022','5162','3057','0964','1511'].map(x=>'<option value="'+x+'">'+getPhone(x)+'</option>').join('')}</select></label>
+ <div><h3>Фактическая оплата</h3><p>Укажите суммы после вычета скидок и бонусов.</p><div id="amounts"></div></div>
+ <button type="button" class="outline" id="another">+ Ещё абонемент к чеку</button>
+ <button>Зарегистрировать и получить ссылки</button></form></section>`
+}
+function bindSale(){
+ const list=$('#amounts');
+ function sync(){all('.amount').forEach((el,i)=>el.querySelector('span').textContent='Абонемент '+(i+1)+', ₽');$('#another').disabled=list.children.length>=10;all('.amount button').forEach(b=>b.disabled=list.children.length===1)}
+ function row(){
+ let el=document.createElement('div');el.className='amount';el.innerHTML='<label><span></span><input type="number" step="0.01" min="0.01" max="9999999" value="17973" required></label><button aria-label="Убрать абонемент" type="button" class="remove">×</button>';
+ el.querySelector('button').onclick=()=>{el.remove();sync()};list.append(el);sync()}
+ row();$('#another').onclick=row;
+ $('#sale').onsubmit=e=>{e.preventDefault();if(r.winner!==null)return;const amounts=all('.amount input').map(x=>Math.round(x.valueAsNumber*100));const first=add(r,$('#sale select').value,amounts,k);batch=amounts.map((_,j)=>j+first);go('links')}
+}
+function linksPage(){
+ return `<section><h2>Ссылки на подарки</h2><p>У каждого абонемента своя запись. В демо ссылки открываются внутри этой вкладки, пересылать их нельзя.</p><div class="links">${batch.map(i=>{let t=r.tickets[i];return `<article><b>${t.id} · ${fmt(t.value/100)} ₽</b><small>${getPhone(t.person)}</small>${button('open:'+i,t.win?'Результат':'Открыть ссылку','')}</article>`}).join('')}</div></section>`
+}
+function clientPage(){
+ const t=r.tickets[chosen],w=t.win;
+ return `<div class="play"><section class="stage"><small>${names[k]} · ${t.id}</small>
+ ${w?`<div class="arrive"><h1>Ваш подарок</h1><div id="picked">${box(w.b)}</div><h2>${esc(w.name)}</h2>${w.bonus!==null?'<h2>'+fmt(w.bonus)+' бонусов</h2>':''}<p>${esc(w.info)}</p><p>${t.issued?'Подарок выдан':'Ожидает выдачи'}</p><p>Ваш номер в финале — ${t.id}.</p></div>`:r.winner!==null?'<h2>Приём завершён</h2>':`<h1>Откройте свой<br>подарок</h1><p>Выберите одну из коробок.</p><div class="gifts">${wraps.map((_,i)=>'<button data-go="box:'+i+'" class="box" aria-label="Открыть коробку '+(i+1)+'">'+box(i)+'</button>').join('')}</div><p>Каждое открытие даёт шанс в финале.</p>`}
+ </section><p>${esc(r.rules)}</p><p>Главный приз — ${esc(r.grand)}. После исчерпания фонда — ${esc(r.reserve)}.</p><div class="line later">${button('registry','К участникам')}${batch.includes(chosen)&&batch.length>1?button('links','Все ссылки чека'):''}</div></div>`
+}
+function grandInfo(){const t=r.tickets[r.winner];return `<section><h2>Победитель ${t.id}</h2><p>${getPhone(t.person)} · ${esc(r.grand)}</p><div class="line">${r.grandIssued?'Главный приз выдан':button('award','Выдать главный приз')}</div></section>`}
+function eligible(){return r.tickets.filter(t=>t.win)}
+function finalPage(){
+ const n=eligible().length;
+ return `<section><h2>${esc(r.grand)}</h2><p>В финале участвуют ${n} из ${r.tickets.length} номеров. Каждый открытый подарок даёт один шанс, в том числе при совпадении телефона.</p>
+ <div class="line later">${n?button('film',r.winner===null?'К экрану розыгрыша':'Показать результат',''):'Откройте хотя бы один подарок.'}</div>
+ <p class="hint">В демо победителя выбирает браузер. Список закрывается в момент запуска. Повторный показ сохраняет результат.</p></section>
+ ${r.winner!==null?grandInfo():''}
+ <section><h2>Номера участников</h2><table><tbody>${eligible().map(t=>'<tr><td>'+t.id+'</td><td>•••• '+t.person+'</td></tr>').join('')}</tbody></table></section>`
+}
+function screenPage(){
+ const w=r.tickets[r.winner];
+ return `<section class="stage video"><small>Хочу абонемент · ${names[k]} · Репетиция</small>
+ <h1>${esc(r.grand)}</h1>${w?`<div class="arrive"><p>Поздравляем победителя!</p><div class="big">${w.id} · •••• ${w.person}</div></div>`:'<div class="later">'+button('draw','Выбрать победителя','smallbtn draw')+'</div>'}
+ <p>Номеров в финале — ${eligible().length}</p><div class="roster">${eligible().map(t=>'<span class="'+(t===w?'chosen':'')+'">'+t.id+' · •••• '+t.person+'</span>').join('')}</div></section>${button('final','Вернуться к финалу','text')}`
+}
+function csv(){
+ const sheet=[['Студия','Участие','Чек','Позиция','Оплата, ₽','Открыто, МСК','Подарок','Бонусы','Выдано, МСК','Победитель'],...r.tickets.map((t,i)=>[names[k],t.id,t.receipt,t.position,fmt(t.value/100),t.win?.at,t.win?.name,t.win?.bonus,t.issued,i===r.winner?'Да':''])];
+ const safe=x=>{let a=String(x??'').replace(/[\r\n\t]/g,' ');if(/^[\s]*[=+@-]/.test(a))a="'"+a;return '"'+a.replaceAll('"','""')+'"'};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+sheet.map(row=>row.map(safe).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Демо — '+names[k]+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+root.addEventListener('click',event=>{
+ const choice=event.target.closest('[data-go]');if(!choice)return;
+ const [act,num]=choice.dataset.go.split(':'),i=+num;
+ if(['registry','fund','final','sale','film','links'].includes(act)){if(act==='registry')batch=[];go(act)}
+ else if(act==='reset'&&confirm('Сбросить тестовые данные только для студии «'+names[k]+'»?')){state.studios[k]=initial(k);batch=[];go('registry','Восстановлен тестовый пример.')}
+ else if(act==='open'){chosen=i;go('client')}
+ else if(act==='box'){open(r,chosen,i);go('client')}
+ else if(act==='give'){let t=r.tickets[i];if(t.win&&!t.issued&&confirm('Отметить выдачу подарка '+t.id+'?')){t.issued=now();r.log.unshift([now(),t.id+' · Выдано']);go('registry','Выдача сохранена для '+t.id)}}
+ else if(act==='ten'&&r.winner===null){for(let j=0;j<10;j++){let id=add(r,String(1000+rand(9000)),[1200000],k);open(r,id,rand(6))}go('registry','Смоделировано 10 покупок и открытий.')}
+ else if(act==='draw'&&r.winner===null&&eligible().length&&confirm('Закрыть список и выбрать одного победителя?')){const t=eligible()[rand(eligible().length)];r.winner=r.tickets.indexOf(t);r.log.unshift([now(),t.id+' · Победитель']);go('film')}
+ else if(act==='award'&&r.winner!==null&&!r.grandIssued&&confirm('Подтвердить выдачу главного приза?')){r.grandIssued=true;r.log.unshift([now(),'Главный приз выдан']);render()}
+ else if(act==='csv')csv();
+ else if(act==='copy'&&confirm('Заменить черновик второй студии последним сохранённым фондом?')){state.studios[1-k].cfg=clone(s.cfg);go('fund','Черновик скопирован в «'+names[1-k]+'».')}
+});
+render()
+</script></body></html>
